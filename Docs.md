@@ -7,7 +7,7 @@
 - Description:
 The "New()" function is responsible for creating a new instance of GalaktaGlare, i.e. it is the basis of the framework, and you can do everything with it. An instance, in short, is a keyword (variable) that when used will refer to the library (framework), in this case, GalaktaGlare. So, to use any function offered by our framework, you need to have an initialized instance. This function does not accept arguments.
 ### Example:
-```
+```go
 glare := galaktaglare.New()
 ```
 
@@ -16,7 +16,7 @@ glare := galaktaglare.New()
 This function should be used in the ImageScan function. In short, it is used to define a folder where images should be stored. It then creates a database that can be used for image recognition. It accepts a folder as arguments.
 
 ### Example:
-```
+```go
 ImageScan("./example.png", ImageDB("./images/db1"))
 ```
 
@@ -24,7 +24,7 @@ ImageScan("./example.png", ImageDB("./images/db1"))
 - Description:
 This function is used to recognize images (PNG). As arguments, it accepts the image directory and the ImageDB() call.
 ### Example:
-```
+```go
 ImageScan("./example.png", ImageDB("./images/db1"))
 ```
 
@@ -32,7 +32,7 @@ ImageScan("./example.png", ImageDB("./images/db1"))
 - Description:
 This function is used to classify texts based on references. The first argument must be the text, and the second must be the TOML configuration.
 ### Example:
-```
+```go
 TextClassifier("Hello World", "textcls.toml")
 //textcls.toml:
 //[sentiment]
@@ -46,7 +46,7 @@ TextClassifier("Hello World", "textcls.toml")
 - Description:
 This function is responsible for configuring Speech(). It must be called after Speech(), and takes no arguments.
 ### Example:
-```
+```go
 Speech(`
 lang = "en"
 text = "Hello World"
@@ -58,7 +58,7 @@ SpeechCfg()
 - Description:
 This function is used for TTS (Text To Speech). It only accepts TOML as an argument, which must contain the "lang" and "text" fields. It can also be used to recognize speech, but for this it must also contain the "reco" field, with the value "true" followed by the number of seconds of the recording.
 ### Example:
-```
+```go
 Speech(`
 lang = "en"
 text = "Hello World"
@@ -70,7 +70,7 @@ SpeechCfg()
 - Description:
 This function is used to extract (get) entities/characters from a text, based on stopwords. It is very efficient, and accepts only 2 arguments, which are the text, and a customized stopwords map.
 ### Example:
-```
+```go
 stopwords := map[string]bool{
 	"important": true,
 	"about":     true,
@@ -85,7 +85,7 @@ fmt.Println("Entities:", entities)
 - Description:
 
 ### Example:
-```
+```go
 data := []float64{1.0, 1.2, 1.1, 1.5, 1.3, 1.4, 10.0, 1.2, 1.3, 1.1}
 threshold := 2.0
 
@@ -102,7 +102,7 @@ In this example, the value 10.0 is considered an anomaly because it is beyond th
 - Description:
 This function is used to calculate the mean. It only accepts float as an argument.
 ### Example:
-```
+```go
 data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
 analysis := &DataAnalysis{}
 
@@ -116,7 +116,7 @@ fmt.Println("Mean:", mean)
 - Description:
 This function is used to calculate the median. It only accepts float as an argument.
 ### Example:
-```
+```go
 data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
 analysis := &DataAnalysis{}
 
@@ -129,7 +129,7 @@ fmt.Println("Median:", median)
 - Description:
 This function is used to calculate the mode. It only accepts float as an argument.
 ### Example:
-```
+```go
 data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
 analysis := &DataAnalysis{}
 

@@ -1,4 +1,5 @@
 ![GalaktaGlare](https://raw.githubusercontent.com/simplyYan/GalaktaGlare/main/gglare.gif)
+
 ***To use speech recognition and TTS, you must have the corresponding ZIP of GalaktaGlare's TTS API in the directory where you are working. You can get it by [clicking here](https://drive.google.com/drive/folders/13t8Pl92VqwpebzR169P75DWdh1lhj_rX?usp=sharing) (Google Drive).**
 Alternatively, you can download it using Mediafire by [clicking here](https://www.mediafire.com/folder/xu3k3hmyylnc4/GalaktaGlare).
 

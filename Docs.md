@@ -32,7 +32,19 @@ ImageScan("./example.png", ImageDB("./images/db1"))
 This function is used to recognize images (PNG). As arguments, it accepts the image directory and the ImageDB() call.
 ### Example:
 ```go
-ImageScan("./example.png", ImageDB("./images/db1"))
+	gg := galaktaglare.New()
+	err := gg.ImageDB("./db/img")
+	if err != nil {
+		fmt.Println("Error loading the image database:", err)
+		return
+	}
+	similarity, err := gg.ImageScan("./test.png")
+	if err != nil {
+		fmt.Println("Error when comparing images:", err)
+		return
+	}
+
+	fmt.Println("Similaridade da imagem:", similarity)
 ```
 
 ## Function: TextClassifier(text string, config string)

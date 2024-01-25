@@ -44,52 +44,96 @@ TextClassifier("Hello World", "textcls.toml")
 
 ## Function: SpeechCfg()
 - Description:
-
+This function is responsible for configuring Speech(). It must be called after Speech(), and takes no arguments.
 ### Example:
 ```
+Speech(`
+lang = "en"
+text = "Hello World"
+`)
+SpeechCfg()
+```
+
+## Function: Speech(toml string)
+- Description:
+This function is used for TTS (Text To Speech). It only accepts TOML as an argument, which must contain the "lang" and "text" fields. It can also be used to recognize speech, but for this it must also contain the "reco" field, with the value "true" followed by the number of seconds of the recording.
+### Example:
+```
+Speech(`
+lang = "en"
+text = "Hello World"
+`)
+SpeechCfg()
+```
+
+## Function: ExtractEntities(text string, customStopwords map[string]bool)
+- Description:
+This function is used to extract (get) entities/characters from a text, based on stopwords. It is very efficient, and accepts only 2 arguments, which are the text, and a customized stopwords map.
+### Example:
+```
+stopwords := map[string]bool{
+	"important": true,
+	"about":     true,
+}
+
+entities := gg.ExtractEntities("The president made an important announcement about the economy.", stopwords)
+fmt.Println("Entities:", entities)
 
 ```
 
-## Function: Speech()
+## Function: AnomalyDetector(data []float64, threshold float64)
 - Description:
 
 ### Example:
 ```
+data := []float64{1.0, 1.2, 1.1, 1.5, 1.3, 1.4, 10.0, 1.2, 1.3, 1.1}
+threshold := 2.0
+
+anomalies := AnomalyDetector(data, threshold)
+
+fmt.Println("Index anomalies:", anomalies)
 
 ```
-
-## Function: ExtractEntities()
-- Description:
-
-### Example:
-```
-
-```
-
-## Function: AnomalyDetector()
-- Description:
-
-### Example:
-```
-
-```
+In this example, the value 10.0 is considered an anomaly because it is beyond the limit set by the standard deviation multiplied by the threshold.
 
 # Data analysis
 
-## Function: Mean()
+## Function: Mean(data []float64)
 - Description:
-
+This function is used to calculate the mean. It only accepts float as an argument.
 ### Example:
 ```
+data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
+analysis := &DataAnalysis{}
 
-## Function: Median()
-- Description:
+mean := analysis.Mean(data)
 
-### Example:
+fmt.Println("Mean:", mean)
+
 ```
 
-## Function: Mode()
+## Function: Median(data []float64)
 - Description:
-
+This function is used to calculate the median. It only accepts float as an argument.
 ### Example:
+```
+data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
+analysis := &DataAnalysis{}
+
+median := analysis.Median(data)
+
+fmt.Println("Median:", median)
+```
+
+## Function: Mode(data []float64)
+- Description:
+This function is used to calculate the mode. It only accepts float as an argument.
+### Example:
+```
+data := []float64{1.0, 2.0, 2.0, 3.0, 4.0, 5.0, 5.0, 6.0}
+analysis := &DataAnalysis{}
+
+mode := analysis.Mode(data)
+
+fmt.Println("Mode:", mode)
 ```

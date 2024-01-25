@@ -1,0 +1,4 @@
+When it comes to natural language processing (NLP) resources, there's not much of a secret, it's quite simple.
+The TTS (Text To Speech) and speech recognition functions are done with Python, with the GalaktaTTS API (developed exclusively for GalaktaGlare), so you must have its ZIP downloaded in your directory where you are working in order to use TTS functions. GalaktaTTS has been compiled into an executable on Linux using PyOxidizer, and on Windows with PyInstaller, and does not yet have a version for macOS.
+The main magic is in the image recognition, where the images defined by the database with ImageDB() are converted to ASCII drawing, and from this drawing, the images can be recognized/analyzed with ImageScan().
+I tried to explore several ways, but this was the most effective.

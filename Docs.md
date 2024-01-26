@@ -179,3 +179,64 @@ mode := analysis.Mode(data)
 
 fmt.Println("Mode:", mode)
 ```
+
+# GalaktaGlare Tensor Module Documentation
+
+This is a basic tensor library in Go, similar to PyTorch. The library provides a simple way to create tensors and perform basic operations on them.
+
+## Installation
+
+There is no need for installation, as this is a standalone code snippet. Simply copy and paste the code into your Go project.
+
+## Usage
+
+### Creating a Tensor
+
+To create a new tensor, use the `NewTensor` function, specifying the shape as an array of integers.
+
+```go
+tensor := NewTensor([]int{2, 3}) // Creates a tensor with shape 2x3
+```
+
+### Setting Values
+
+Use the Set function to assign values to specific positions in the tensor. Provide the value and the indices for the position.
+```go
+tensor.Set(1.0, 0, 0)
+tensor.Set(2.0, 0, 1)
+tensor.Set(3.0, 0, 2)
+tensor.Set(4.0, 1, 0)
+tensor.Set(5.0, 1, 1)
+tensor.Set(6.0, 1, 2)
+```
+### Getting Values
+Retrieve values from the tensor using the Get function and providing the indices.
+```go
+value := tensor.Get(0, 0) // Retrieves the value at position (0, 0)
+```
+
+### Note
+
+- Indices start from 0.
+- Make sure to provide the correct number of indices based on the tensor's shape.
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    tensor := NewTensor([]int{2, 3})
+
+    tensor.Set(1.0, 0, 0)
+    tensor.Set(2.0, 0, 1)
+    tensor.Set(3.0, 0, 2)
+    tensor.Set(4.0, 1, 0)
+    tensor.Set(5.0, 1, 1)
+    tensor.Set(6.0, 1, 2)
+
+    fmt.Println(tensor.Get(0, 0)) // Output: 1.0
+    fmt.Println(tensor.Get(1, 1)) // Output: 5.0
+}
+
+```

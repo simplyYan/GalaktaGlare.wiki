@@ -4,7 +4,7 @@
 Alternatively, you can download it using Mediafire by [clicking here](https://www.mediafire.com/folder/xu3k3hmyylnc4/GalaktaGlare).
 
 ### Effectiveness warning
-For image recognition to be more effective, it is recommended that you choose images of the same resolution (both those in the database and those to be analyzed)
+For image recognition to be more effective, it is recommended that you choose images of the same resolution (both those in the database and those to be analyzed). Another important factor is that you make several images available in the database, to make recognition more effective. About 5-9 images in the database is enough, they should be varied images of what you want to recognize, if possible from different positions and backgrounds.
 
 
 # General documentation

@@ -236,3 +236,124 @@ func main() {
 }
 
 ```
+# 🤫 From here on, the documentation is still under development/testing 🤫
+# GalaktaGlare NN
+This GalaktaGlare Module implements a simple neural network with dense layers. It includes the definition of a dense layer, activation functions (Sigmoid and ReLU), a neural network structure, training and prediction methods, and a simple autograd framework.
+
+## DenseLayer
+
+The `DenseLayer` struct represents a dense layer in the neural network.
+```go
+```go
+type DenseLayer struct {
+    InputSize  int
+    OutputSize int
+    Weights    [][]float64
+    Biases     []float64
+    Activation ActivationFunc
+    Inputs     []float64
+}
+```
+- InputSize: Number of input neurons.
+- OutputSize: Number of output neurons.
+- Weights: Matrix of weights connecting input and output neurons.
+- Biases: Bias vector for each output neuron.
+- Activation: Activation function applied to the layer's output.
+- Inputs: Input values during the forward pass.
+
+## Activation Functions
+
+### Sigmoid Function
+```go
+func Sigmoid(x float64) float64 {
+    return 1 / (1 + math.Exp(-x))
+}
+
+### ReLU Function
+```go
+func ReLU(x float64) float64 {
+    return math.Max(0, x)
+}
+```
+
+## NeuralNetwork
+The `NeuralNetwork` struct represents a neural network composed of multiple dense layers.
+```go
+type NeuralNetwork struct {
+    Layers []*DenseLayer
+}
+
+```
+- `Layers`: List of dense layers forming the neural network.
+
+### Creating a Neural Network
+```go
+func NewNeuralNetwork(layers ...*DenseLayer) *NeuralNetwork {
+    return &NeuralNetwork{Layers: layers}
+}
+
+```
+### Making Predictions
+```go
+func (nn *NeuralNetwork) Predict(input []float64) []float64 {
+    output := input
+    for _, layer := range nn.Layers {
+        output = layer.Forward(output)
+    }
+    return output
+}
+```
+### Training the Neural Network
+```go
+func (nn *NeuralNetwork) Train(inputs, targets [][]float64, learningRate float64, epochs int) {
+    // Training logic here
+}
+
+```
+### Backpropagation
+```go
+func (nn *NeuralNetwork) Backpropagate(output, target []float64, learningRate float64) {
+    // Backpropagation logic here
+}
+
+```
+### Matrix-Vector Multiplication
+```go
+func (nn *NeuralNetwork) MultiplyMatrixVector(matrix [][]float64, vector []float64) []float64 {
+    // Matrix-vector multiplication logic here
+}
+```
+### Element-Wise Vector Multiplication
+```go
+func (nn *NeuralNetwork) MultiplyVectors(v1 []float64, v2 []float64) []float64 {
+    // Element-wise vector multiplication logic here
+}
+
+```
+## Autograd
+```go
+type Variable struct {
+    Value     float64
+    Gradient  float64
+    Children  []*Variable
+    Operation string
+}
+```
+#### Operations
+
+- Add(a, b *Variable) *Variable: Addition operation.
+- Mul(a, b *Variable) *Variable: Multiplication operation.
+- Sin(a *Variable) *Variable: Sine operation.
+- Cos(a *Variable) *Variable: Cosine operation.
+
+### Backward
+```go
+func Backward(result *Variable) {
+    result.Gradient = 1
+    backwardHelper(result)
+}
+```
+### Helper Functions
+
+- backwardHelper(curr *Variable): Recursive helper for backward propagation.
+- productOfOthers(curr, exclude *Variable) float64: Calculate the product of values of other children.

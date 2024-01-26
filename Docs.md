@@ -79,6 +79,9 @@ if err != nil {
 
 fmt.Println(string(out))
 
+//runner.sh:
+//chmod 777 galakatts
+//./galaktatts
 ```
 
 ## Function: Speech(toml string)
@@ -98,6 +101,10 @@ if err != nil {
 }
 
 fmt.Println(string(out))
+
+//runner.sh:
+//chmod 777 galakatts
+//./galaktatts
 
 ```
 

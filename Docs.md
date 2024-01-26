@@ -244,7 +244,6 @@ This GalaktaGlare Module implements a simple neural network with dense layers. I
 
 The `DenseLayer` struct represents a dense layer in the neural network.
 ```go
-```go
 type DenseLayer struct {
     InputSize  int
     OutputSize int

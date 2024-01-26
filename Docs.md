@@ -44,7 +44,7 @@ This function is used to recognize images (PNG). As arguments, it accepts the im
 		return
 	}
 
-	fmt.Println("Similaridade da imagem:", similarity)
+	fmt.Println("Image similarity:", similarity)
 ```
 
 ## Function: TextClassifier(text string, config string)

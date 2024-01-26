@@ -184,10 +184,6 @@ fmt.Println("Mode:", mode)
 
 This is a basic tensor library in Go, similar to PyTorch. The library provides a simple way to create tensors and perform basic operations on them.
 
-## Installation
-
-There is no need for installation, as this is a standalone code snippet. Simply copy and paste the code into your Go project.
-
 ## Usage
 
 ### Creating a Tensor

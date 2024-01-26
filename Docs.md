@@ -236,123 +236,114 @@ func main() {
 }
 
 ```
-# 🤫 From here on, the documentation is still under development/testing 🤫
 # GalaktaGlare NN
-This GalaktaGlare Module implements a simple neural network with dense layers. It includes the definition of a dense layer, activation functions (Sigmoid and ReLU), a neural network structure, training and prediction methods, and a simple autograd framework.
+GalaktaGlare NN is a simple neural network library written in Go, designed to facilitate the creation, training, and utilization of neural networks. Below is a guide on how to use the library.
 
-## DenseLayer
-
-The `DenseLayer` struct represents a dense layer in the neural network.
-```go
-type DenseLayer struct {
-    InputSize  int
-    OutputSize int
-    Weights    [][]float64
-    Biases     []float64
-    Activation ActivationFunc
-    Inputs     []float64
-}
-```
-- InputSize: Number of input neurons.
-- OutputSize: Number of output neurons.
-- Weights: Matrix of weights connecting input and output neurons.
-- Biases: Bias vector for each output neuron.
-- Activation: Activation function applied to the layer's output.
-- Inputs: Input values during the forward pass.
-
-## Activation Functions
-
-### Sigmoid Function
-```go
-func Sigmoid(x float64) float64 {
-    return 1 / (1 + math.Exp(-x))
-}
-```
-### ReLU Function
-```go
-func ReLU(x float64) float64 {
-    return math.Max(0, x)
-}
-```
-
-## NeuralNetwork
-The `NeuralNetwork` struct represents a neural network composed of multiple dense layers.
-```go
-type NeuralNetwork struct {
-    Layers []*DenseLayer
-}
-
-```
-- `Layers`: List of dense layers forming the neural network.
+## Usage
 
 ### Creating a Neural Network
-```go
-func NewNeuralNetwork(layers ...*DenseLayer) *NeuralNetwork {
-    return &NeuralNetwork{Layers: layers}
-}
 
-```
-### Making Predictions
+To create a neural network, you need to define the layers and the activation functions for each layer.
 ```go
-func (nn *NeuralNetwork) Predict(input []float64) []float64 {
-    output := input
-    for _, layer := range nn.Layers {
-        output = layer.Forward(output)
-    }
-    return output
-}
+activationFunc := Sigmoid // or ReLU, or any custom function of type ActivationFunc
+inputSize := 784 // for example, for MNIST dataset
+outputSize := 10 // for example, for MNIST dataset has 10 classes
+learningRateSchedule := LearningRateSchedule{InitialRate: 0.1, Decay: 0.01}
+
+layer := NewDenseLayer(inputSize, outputSize, activationFunc, 0.01, 0.01, 0.5, learningRateSchedule)
+nn := NewNeuralNetwork(layer)
 ```
+
 ### Training the Neural Network
+
+To train the neural network, you need to provide input data and corresponding target data, along with the initial learning rate and the number of epochs to train for.
 ```go
-func (nn *NeuralNetwork) Train(inputs, targets [][]float64, learningRate float64, epochs int) {
-    // Training logic here
+inputs := [][]float64{ / your input data / }
+targets := [][]float64{ / your target data / }
+initialLearningRate := 0.1
+epochs := 100
+
+nn.Train(inputs, targets, initialLearningRate, epochs)
+```
+
+### Making Predictions
+
+Once the network is trained, you can use it to make predictions on new data.
+```go
+newInput := []float64{ / new input data / }
+prediction := nn.Predict(newInput)
+```
+
+### Saving and Loading Models
+
+You can save the trained model to a file and load it later for further use.
+```go
+// Save the model
+err := nn.SaveModel("model_filename.gob")
+if err != nil {
+log.Fatal(err)
 }
 
-```
-### Backpropagation
-```go
-func (nn *NeuralNetwork) Backpropagate(output, target []float64, learningRate float64) {
-    // Backpropagation logic here
-}
-
-```
-### Matrix-Vector Multiplication
-```go
-func (nn *NeuralNetwork) MultiplyMatrixVector(matrix [][]float64, vector []float64) []float64 {
-    // Matrix-vector multiplication logic here
+// Load the model
+loadedNN, err := LoadModel("model_filename.gob")
+if err != nil {
+log.Fatal(err)
 }
 ```
-### Element-Wise Vector Multiplication
+
+### Monitoring Training
+
+You can monitor the training process to check the performance of the neural network at certain intervals.
 ```go
-func (nn *NeuralNetwork) MultiplyVectors(v1 []float64, v2 []float64) []float64 {
-    // Element-wise vector multiplication logic here
-}
+displayPeriod := 10 // Display metrics every 10 epochs
+tm := NewTrainingMonitor(epochs, displayPeriod)
+tm.MonitorTraining(nn, inputs, targets, initialLearningRate)
 
 ```
-## Autograd
+
+### Advanced Usage
+
+#### Batch Normalization
+
+You can add batch normalization to a layer to normalize its inputs and improve training stability.
 ```go
-type Variable struct {
-    Value     float64
-    Gradient  float64
-    Children  []*Variable
-    Operation string
-}
+gamma := 1.0
+beta := 0.0
+epsilon := 1e-5
+batchNorm := NewBatchNormalization(gamma, beta, epsilon)
+layer.BatchNorm = batchNorm
 ```
-#### Operations
 
-- Add(a, b *Variable) *Variable: Addition operation.
-- Mul(a, b *Variable) *Variable: Multiplication operation.
-- Sin(a *Variable) *Variable: Sine operation.
-- Cos(a *Variable) *Variable: Cosine operation.
+#### Dropout
 
-### Backward
+To reduce overfitting, you can add dropout to a layer.
 ```go
-func Backward(result *Variable) {
-    result.Gradient = 1
-    backwardHelper(result)
-}
+dropoutRate := 0.5 // 50% dropout rate
+layer.DropoutRate = dropoutRate
 ```
-### Helper Functions
 
-- backwardHelper(curr *Variable): Recursive helper for backward propagation.
-- productOfOthers(curr, exclude *Variable) float64: Calculate the product of values of other children.
+#### Custom Activation Functions
+
+You can define custom activation functions and use them in your layers.
+```go
+func CustomActivation(x float64) float64 {
+// Define your custom activation function here
+return x // Placeholder
+}
+layer.Activation = CustomActivation
+```
+
+#### Automatic Differentiation
+
+The library also supports automatic differentiation for custom operations.
+```go
+a := NewVariable(2.0, "")
+b := NewVariable(3.0, "")
+c := Add(a, b)
+d := Mul(c, a)
+Backward(d) // Automatically computes gradients
+```
+
+## Conclusion
+
+GalaktaGlare is a flexible library for building and training neural networks in Go. With its simple API, you can quickly set up a neural network, train it, and make predictions.

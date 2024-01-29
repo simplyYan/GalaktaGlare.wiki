@@ -398,4 +398,4 @@ Backward(d) // Automatically computes gradients
 
 ## Conclusion
 
-GalaktaGlare is a flexible library for building and training neural networks in Go. With its simple API, you can quickly set up a neural network, train it, and make predictions.
+GalaktaGlare NN is a flexible library for building and training neural networks in Go. With its simple API, you can quickly set up a neural network, train it, and make predictions.

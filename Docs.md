@@ -247,12 +247,13 @@ package main
 
 import (
 	"fmt"
+
 	"github.com/simplyYan/GalaktaGlare"
 )
 
 func main() {
 	// Example training data
-	trainingData := []decisiontree.Example{
+	trainingData := []galaktaglare.Example{
 		{Features: []float64{1.0, 2.0}, Label: "A"},
 		{Features: []float64{2.0, 3.0}, Label: "B"},
 		{Features: []float64{3.0, 4.0}, Label: "A"},
@@ -260,7 +261,7 @@ func main() {
 	}
 
 	// Create and train the decision tree
-	tree := decisiontree.DecisionTree{}
+	tree := galaktaglare.DecisionTree{}
 	tree.Train(trainingData)
 
 	// Make a prediction for new features
@@ -269,7 +270,6 @@ func main() {
 
 	fmt.Printf("Prediction for %v: %s\n", newFeatures, prediction)
 }
-
 ```
 #### DecisionTree Struct
 

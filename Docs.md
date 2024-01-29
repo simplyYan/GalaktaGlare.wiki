@@ -219,7 +219,10 @@ value := tensor.Get(0, 0) // Retrieves the value at position (0, 0)
 ```go
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"github.com/simplyYan/GalaktaGlare"
+)
 
 func main() {
     tensor := NewTensor([]int{2, 3})

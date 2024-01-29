@@ -326,7 +326,7 @@ galaktaglare.Train(inputs, targets, initialLearningRate, epochs)
 Once the network is trained, you can use it to make predictions on new data.
 ```go
 newInput := []float64{ / new input data / }
-prediction := nn.Predict(newInput)
+prediction := galaktaglare.Predict(newInput)
 ```
 
 ### Saving and Loading Models
@@ -374,7 +374,7 @@ layer.BatchNorm = batchNorm
 To reduce overfitting, you can add dropout to a layer.
 ```go
 dropoutRate := 0.5 // 50% dropout rate
-galaktaglare..DropoutRate = dropoutRate
+galaktaglare.DropoutRate = dropoutRate
 ```
 
 #### Custom Activation Functions
@@ -385,7 +385,7 @@ func CustomActivation(x float64) float64 {
 // Define your custom activation function here
 return x // Placeholder
 }
-galaktaglare..Activation = CustomActivation
+galaktaglare.Activation = CustomActivation
 ```
 
 #### Automatic Differentiation

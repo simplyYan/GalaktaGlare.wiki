@@ -257,12 +257,11 @@ func main() {
 		{Features: []float64{1.0, 2.0}, Label: "A"},
 		{Features: []float64{2.0, 3.0}, Label: "B"},
 		{Features: []float64{3.0, 4.0}, Label: "A"},
-		{Features: []float64{4.0, 5.0}, Label: "B"},
 	}
 
 	// Create and train the decision tree
 	tree := galaktaglare.DecisionTree{}
-	tree.Train(trainingData)
+	tree.Train(trainingData, 3, 2)  // Specify maxDepth and minSamplesSplit
 
 	// Make a prediction for new features
 	newFeatures := []float64{2.5, 3.5}
@@ -270,6 +269,7 @@ func main() {
 
 	fmt.Printf("Prediction for %v: %s\n", newFeatures, prediction)
 }
+
 ```
 #### DecisionTree Struct
 

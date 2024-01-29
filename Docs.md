@@ -236,6 +236,58 @@ func main() {
 }
 
 ```
+
+## GalaktaGlare DT (Decision Tree)
+### Example Usage
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/simplyYan/GalaktaGlare"
+)
+
+func main() {
+	// Example training data
+	trainingData := []decisiontree.Example{
+		{Features: []float64{1.0, 2.0}, Label: "A"},
+		{Features: []float64{2.0, 3.0}, Label: "B"},
+		{Features: []float64{3.0, 4.0}, Label: "A"},
+		{Features: []float64{4.0, 5.0}, Label: "B"},
+	}
+
+	// Create and train the decision tree
+	tree := decisiontree.DecisionTree{}
+	tree.Train(trainingData)
+
+	// Make a prediction for new features
+	newFeatures := []float64{2.5, 3.5}
+	prediction := tree.Predict(newFeatures)
+
+	fmt.Printf("Prediction for %v: %s\n", newFeatures, prediction)
+}
+
+```
+#### DecisionTree Struct
+
+The DecisionTree struct represents the decision tree. It has the following methods:
+
+- Train(data []Example): Builds the decision tree based on the provided training data.
+- Predict(features []float64): Makes a prediction for the given input features.
+
+#### Example Struct
+
+The Example struct represents a single data example with features and a corresponding label.
+Training a Decision Tree
+
+To train a decision tree, create an instance of the DecisionTree struct and use the Train method with your training data.
+Making Predictions
+
+Once the tree is trained, you can use the Predict method to make predictions for new input features.
+Example Dataset
+
+The example dataset in this documentation consists of simple numeric features and class labels ("A" or "B"). In a real-world scenario, your dataset might have more features and different types of data.
+
 # GalaktaGlare NN
 GalaktaGlare NN is a simple neural network library written in Go, designed to facilitate the creation, training, and utilization of neural networks. Below is a guide on how to use the library.
 

@@ -225,7 +225,7 @@ import (
 )
 
 func main() {
-    tensor := NewTensor([]int{2, 3})
+    tensor := galaktaglare.NewTensor([]int{2, 3})
 
     tensor.Set(1.0, 0, 0)
     tensor.Set(2.0, 0, 1)
@@ -305,8 +305,8 @@ inputSize := 784 // for example, for MNIST dataset
 outputSize := 10 // for example, for MNIST dataset has 10 classes
 learningRateSchedule := LearningRateSchedule{InitialRate: 0.1, Decay: 0.01}
 
-layer := NewDenseLayer(inputSize, outputSize, activationFunc, 0.01, 0.01, 0.5, learningRateSchedule)
-nn := NewNeuralNetwork(layer)
+layer := galaktaglare.NewDenseLayer(inputSize, outputSize, activationFunc, 0.01, 0.01, 0.5, learningRateSchedule)
+nn := galaktaglare.NewNeuralNetwork(layer)
 ```
 
 ### Training the Neural Network
@@ -318,7 +318,7 @@ targets := [][]float64{ / your target data / }
 initialLearningRate := 0.1
 epochs := 100
 
-nn.Train(inputs, targets, initialLearningRate, epochs)
+galaktaglare.Train(inputs, targets, initialLearningRate, epochs)
 ```
 
 ### Making Predictions
@@ -334,13 +334,13 @@ prediction := nn.Predict(newInput)
 You can save the trained model to a file and load it later for further use.
 ```go
 // Save the model
-err := nn.SaveModel("model_filename.gob")
+err := galaktaglare.SaveModel("model_filename.gob")
 if err != nil {
 log.Fatal(err)
 }
 
 // Load the model
-loadedNN, err := LoadModel("model_filename.gob")
+loadedNN, err := galaktaglare.LoadModel("model_filename.gob")
 if err != nil {
 log.Fatal(err)
 }
@@ -351,7 +351,7 @@ log.Fatal(err)
 You can monitor the training process to check the performance of the neural network at certain intervals.
 ```go
 displayPeriod := 10 // Display metrics every 10 epochs
-tm := NewTrainingMonitor(epochs, displayPeriod)
+tm := galaktaglare.NewTrainingMonitor(epochs, displayPeriod)
 tm.MonitorTraining(nn, inputs, targets, initialLearningRate)
 
 ```
@@ -365,7 +365,7 @@ You can add batch normalization to a layer to normalize its inputs and improve t
 gamma := 1.0
 beta := 0.0
 epsilon := 1e-5
-batchNorm := NewBatchNormalization(gamma, beta, epsilon)
+batchNorm := galaktaglare.NewBatchNormalization(gamma, beta, epsilon)
 layer.BatchNorm = batchNorm
 ```
 
@@ -374,7 +374,7 @@ layer.BatchNorm = batchNorm
 To reduce overfitting, you can add dropout to a layer.
 ```go
 dropoutRate := 0.5 // 50% dropout rate
-layer.DropoutRate = dropoutRate
+galaktaglare..DropoutRate = dropoutRate
 ```
 
 #### Custom Activation Functions
@@ -385,7 +385,7 @@ func CustomActivation(x float64) float64 {
 // Define your custom activation function here
 return x // Placeholder
 }
-layer.Activation = CustomActivation
+galaktaglare..Activation = CustomActivation
 ```
 
 #### Automatic Differentiation
@@ -396,7 +396,7 @@ a := NewVariable(2.0, "")
 b := NewVariable(3.0, "")
 c := Add(a, b)
 d := Mul(c, a)
-Backward(d) // Automatically computes gradients
+galaktaglare.Backward(d) // Automatically computes gradients
 ```
 
 ## Conclusion

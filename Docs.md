@@ -300,10 +300,10 @@ GalaktaGlare NN is a simple neural network library written in Go, designed to fa
 
 To create a neural network, you need to define the layers and the activation functions for each layer.
 ```go
-activationFunc := Sigmoid // or ReLU, or any custom function of type ActivationFunc
+activationFunc := galaktaglare.Sigmoid // or galaktaglare.ReLU, or any custom function of type ActivationFunc
 inputSize := 784 // for example, for MNIST dataset
-outputSize := 10 // for example, for MNIST dataset has 10 classes
-learningRateSchedule := LearningRateSchedule{InitialRate: 0.1, Decay: 0.01}
+outputSize := 10 // for example, for MNIST dataset which has 10 classes
+learningRateSchedule := galaktaglare.LearningRateSchedule{InitialRate: 0.1, Decay: 0.01}
 
 layer := galaktaglare.NewDenseLayer(inputSize, outputSize, activationFunc, 0.01, 0.01, 0.5, learningRateSchedule)
 nn := galaktaglare.NewNeuralNetwork(layer)
@@ -313,20 +313,20 @@ nn := galaktaglare.NewNeuralNetwork(layer)
 
 To train the neural network, you need to provide input data and corresponding target data, along with the initial learning rate and the number of epochs to train for.
 ```go
-inputs := [][]float64{ / your input data / }
-targets := [][]float64{ / your target data / }
+inputs := [][]float64{ /* your input data */}
+targets := [][]float64{ /* your target data */}
 initialLearningRate := 0.1
 epochs := 100
 
-galaktaglare.Train(inputs, targets, initialLearningRate, epochs)
+galaktaglare.Train(nn, inputs, targets, initialLearningRate, epochs)
 ```
 
 ### Making Predictions
 
 Once the network is trained, you can use it to make predictions on new data.
 ```go
-newInput := []float64{ / new input data / }
-prediction := galaktaglare.Predict(newInput)
+newInput := []float64{ /* new input data */}
+prediction := galaktaglare.Predict(nn, newInput)
 ```
 
 ### Saving and Loading Models
@@ -334,15 +334,15 @@ prediction := galaktaglare.Predict(newInput)
 You can save the trained model to a file and load it later for further use.
 ```go
 // Save the model
-err := galaktaglare.SaveModel("model_filename.gob")
+err := galaktaglare.SaveModel(nn, "model_filename.gob")
 if err != nil {
-log.Fatal(err)
+    log.Fatal(err)
 }
 
 // Load the model
 loadedNN, err := galaktaglare.LoadModel("model_filename.gob")
 if err != nil {
-log.Fatal(err)
+    log.Fatal(err)
 }
 ```
 
@@ -353,7 +353,6 @@ You can monitor the training process to check the performance of the neural netw
 displayPeriod := 10 // Display metrics every 10 epochs
 tm := galaktaglare.NewTrainingMonitor(epochs, displayPeriod)
 tm.MonitorTraining(nn, inputs, targets, initialLearningRate)
-
 ```
 
 ### Advanced Usage
@@ -374,7 +373,7 @@ layer.BatchNorm = batchNorm
 To reduce overfitting, you can add dropout to a layer.
 ```go
 dropoutRate := 0.5 // 50% dropout rate
-galaktaglare.DropoutRate = dropoutRate
+layer.DropoutRate = dropoutRate
 ```
 
 #### Custom Activation Functions
@@ -382,20 +381,20 @@ galaktaglare.DropoutRate = dropoutRate
 You can define custom activation functions and use them in your layers.
 ```go
 func CustomActivation(x float64) float64 {
-// Define your custom activation function here
-return x // Placeholder
+    // Define your custom activation function here
+    return x // Placeholder
 }
-galaktaglare.Activation = CustomActivation
+layer.Activation = CustomActivation
 ```
 
 #### Automatic Differentiation
 
 The library also supports automatic differentiation for custom operations.
 ```go
-a := NewVariable(2.0, "")
-b := NewVariable(3.0, "")
-c := Add(a, b)
-d := Mul(c, a)
+a := galaktaglare.NewVariable(2.0, "")
+b := galaktaglare.NewVariable(3.0, "")
+c := galaktaglare.Add(a, b)
+d := galaktaglare.Mul(c, a)
 galaktaglare.Backward(d) // Automatically computes gradients
 ```
 

@@ -191,7 +191,7 @@ This is a basic tensor library in Go, similar to PyTorch. The library provides a
 To create a new tensor, use the `NewTensor` function, specifying the shape as an array of integers.
 
 ```go
-tensor := NewTensor([]int{2, 3}) // Creates a tensor with shape 2x3
+tensor := galaktaglare.NewTensor([]int{2, 3}) // Creates a tensor with shape 2x3
 ```
 
 ### Setting Values

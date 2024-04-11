@@ -58,7 +58,7 @@ TextClassifier("Hello World", "textcls.toml")
 //words = ["printf", "func"]
 ```
 
-## Function: Speech()
+## Function: Speech(text string, lang string)
 - Description:
 This function provides accurate, fast and easy-to-use TTS (Text To Speech). Simply call the Speech() function and pass it first the text to be spoken and then the language.
 ### Example:
@@ -127,31 +127,6 @@ The accepted languages are:
 - Croatian = "hr"
 - Esperanto = "eo"
 - Bosnian = "bs"
-
-
-## Function: Speech(toml string)
-- Description:
-This function is used for TTS (Text To Speech). It only accepts TOML as an argument, which must contain the "lang" and "text" fields. It can also be used to recognize speech, but for this it must also contain the "reco" field, with the value "true" followed by the number of seconds of the recording.
-### Example:
-```go
-Speech(`
-lang = "en"
-text = "Hello World"
-`)
-SpeechCfg()
-cmd := exec.Command("/bin/sh", "runner.sh")
-out, err := cmd.CombinedOutput()
-if err != nil {
-  panic(err)
-}
-
-fmt.Println(string(out))
-
-//runner.sh:
-//chmod 777 galakatts
-//./galaktatts
-
-```
 
 ## Function: ExtractEntities(text string, customStopwords map[string]bool)
 - Description:

@@ -268,7 +268,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/simplyYan/GalaktaGlare"
+	"github.com/simplyYan/GalaktaGlare/v2"
 )
 
 func main() {

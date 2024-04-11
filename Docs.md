@@ -63,7 +63,7 @@ TextClassifier("Hello World", "textcls.toml")
 This function provides accurate, fast and easy-to-use TTS (Text To Speech). Simply call the Speech() function and pass it first the text to be spoken and then the language.
 ### Example:
 ```go
-Speech("Hello World", "en") //English - USA
+TextToSpeech("Hello World", "en") //English - USA
 ```
 The accepted languages are:
 - English = "en" // English US

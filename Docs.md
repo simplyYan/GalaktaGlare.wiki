@@ -301,7 +301,7 @@ The DecisionTree struct represents the decision tree. It has the following metho
 #### Example Struct
 
 The Example struct represents a single data example with features and a corresponding label.
-Training a Decision Tree
+- Training a Decision Tree
 
 To train a decision tree, create an instance of the DecisionTree struct and use the Train method with your training data.
 Making Predictions
@@ -310,6 +310,12 @@ Once the tree is trained, you can use the Predict method to make predictions for
 Example Dataset
 
 The example dataset in this documentation consists of simple numeric features and class labels ("A" or "B"). In a real-world scenario, your dataset might have more features and different types of data.
+### How to use strings to train and use decision trees (BETA)
+GalaktaGlare has native functions for converting text to number sequences, and number sequences to text. See examples:
+```
+textTofloat := Numseq("Hello World") //Convert a text to a float that is accepted in DT
+floatToText := TextNQ(textTofloat) //Convert an acceptable float in DT to string again
+```
 
 # GalaktaGlare NN
 GalaktaGlare NN is a simple neural network library written in Go, designed to facilitate the creation, training, and utilization of neural networks. Below is a guide on how to use the library.

@@ -61,28 +61,76 @@ TextClassifier("Hello World", "textcls.toml")
 //words = ["printf", "func"]
 ```
 
-## Function: SpeechCfg()
+## Function: Speech()
 - Description:
-This function is responsible for configuring Speech(). It must be called after Speech(), and takes no arguments.
+This function provides accurate, fast and easy-to-use TTS (Text To Speech). Simply call the Speech() function and pass it first the text to be spoken and then the language.
 ### Example:
 ```go
-Speech(`
-lang = "en"
-text = "Hello World"
-`)
-SpeechCfg()
-cmd := exec.Command("/bin/sh", "runner.sh")
-out, err := cmd.CombinedOutput()
-if err != nil {
-  panic(err)
-}
-
-fmt.Println(string(out))
-
-//runner.sh:
-//chmod 777 galakatts
-//./galaktatts
+Speech("Hello World", "en") //English - USA
 ```
+The accepted languages are:
+English = "en" // English US
+- EnglishUK = "en-UK"
+- EnglishAU = "en-AU"
+- Japanese = "ja"
+- German = "de"
+- Spanish = "es"
+- Russian = "ru"
+- Arabic = "ar"
+- Czech = "cs"
+- Danish     = "da"
+- Dutch = "nl"
+- Finnish = "fi"
+- Greek = "el"
+- Hindi = "hi"
+- Hungarian = "hu"
+- Indonesian = "id"
+- Khmer = "km"
+- Latin = "la"
+- Italian = "it"
+- Norwegian = "no" // nb
+- Polish = "pl"
+- Slovak = "sk"
+- Swedish = "sv"
+- Thai = "th"
+- Turkish = "tr"
+- Ukrainian = "uk"
+- Vietnamese = "vi"
+- Afrikaans = "af"
+- Bulgarian = "bg"
+- Catalan = "ca"
+- Welsh = "cy"
+- Estonian = "et"
+- French = "fr"
+- Gujarati = "gu"
+- Icelandic = "is"
+- Javanese = "jv"
+- Kannada = "kn"
+- Korean = "ko"
+- Latvian = "lv"
+- Malayalam = "ml"
+- Marathi = "mr"
+- Malay = "ms"
+- Nepali = "ne"
+- Portuguese = "pt"
+- Romanian = "ro"
+- Sinhala = "si"
+- Serbian = "sr"
+- Sundanese = "su"
+- Tamil = "ta"
+- Telugu = "te"
+- Tagalog = "tl"
+- Urdu = "ur"
+- Chinese = "zh"
+- Swahili = "sw"
+- Albanian = "sq"
+- Burmese = "my" //not with english
+- Macedonian = "mk"
+- Armenian = "hy"
+- Croatian = "hr"
+- Esperanto = "eo"
+- Bosnian = "bs"
+
 
 ## Function: Speech(toml string)
 - Description:

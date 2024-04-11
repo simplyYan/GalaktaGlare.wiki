@@ -69,7 +69,7 @@ This function provides accurate, fast and easy-to-use TTS (Text To Speech). Simp
 Speech("Hello World", "en") //English - USA
 ```
 The accepted languages are:
-English = "en" // English US
+- English = "en" // English US
 - EnglishUK = "en-UK"
 - EnglishAU = "en-AU"
 - Japanese = "ja"

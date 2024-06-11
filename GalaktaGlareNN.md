@@ -19,7 +19,7 @@ package main
 
 import (
     "fmt"
-    "github.com/your-username/galaktaglarenn"
+    "github.com/simplyYan/GalaktaGlare/v2/GalaktaGlareNN"
 )
 
 func main() {

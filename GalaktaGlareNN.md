@@ -9,7 +9,7 @@ The `galaktaglarenn` package provides a simple implementation of a feedforward n
 To use the `galaktaglarenn` package, you need to have Go installed. You can install it via:
 
 ```
-go get github.com/your-username/galaktaglarenn
+go get github.com/simplyYan/GalaktaGlare/v2/GalaktaGlareNN
 ```
 
 ## Usage

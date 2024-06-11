@@ -17,7 +17,7 @@ go get github.com/simplyYan/GalaktaGlare/v2/GalaktaGlareDT
 Import the package into your Go code:
 
 ```go
-import "github.com/your-username/GalaktaGlareDT"
+import "github.com/simplyYan/GalaktaGlare/v2/GalaktaGlareDT"
 ```
 
 #### Types

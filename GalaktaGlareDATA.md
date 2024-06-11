@@ -6,7 +6,7 @@ GalaktaGlareDATA is a Go package designed to provide various statistical functio
 **Installation:**
 To use GalaktaGlareDATA package, you need to have Go installed on your system. You can then install the package using the `go get` command:
 ```
-go get github.com/yourusername/GalaktaGlareDATA
+go get github.com/simplyYan/GalaktaGlare/v2/GalaktaGlareDATA
 ```
 
 **Functions:**

@@ -1,4 +1,4 @@
-# Galaktaglarenn Package Documentation
+# GalaktaglareNN Package Documentation
 
 ## Overview
 

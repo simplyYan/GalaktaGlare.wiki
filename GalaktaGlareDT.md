@@ -9,7 +9,7 @@ GalaktaGlareDT is a decision tree implementation package in Go designed for mach
 To use GalaktaGlareDT in your Go project, you can install it using `go get`:
 
 ```bash
-go get github.com/simplyYan/GalaktaGlare/GalaktaGlareDT
+go get github.com/simplyYan/GalaktaGlare/src/GalaktaGlareDT
 ```
 
 #### Usage

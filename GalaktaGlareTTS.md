@@ -53,7 +53,7 @@ import (
 )
 
 func main() {
-    err := galaktaglaretts.TextToSpeech("Hello, this is an example of text-to-speech.")
+    err := GalaktaGlareTTS.TextToSpeech("Hello, this is an example of text-to-speech.")
     if err != nil {
         log.Fatalf("Error executing TTS: %v", err)
     }
@@ -83,7 +83,7 @@ import (
 )
 
 func main() {
-    text, err := galaktaglaretts.RecognizeSpeech()
+    text, err := GalaktaGlareTTS.RecognizeSpeech()
     if err != nil {
         log.Fatalf("Error recognizing speech: %v", err)
     }
